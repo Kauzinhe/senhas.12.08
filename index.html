@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador de Senhas Personalizado</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Gerador de Senhas</h1>
+
+    <label for="length">Tamanho da senha (4 até 64):</label>
+    <input type="number" id="length" min="4" max="64" value="12" />
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="uppercase" checked />
+      <label for="uppercase">Incluir letras maiúsculas</label>
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="numbers" checked />
+      <label for="numbers">Incluir números</label>
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="symbols" checked />
+      <label for="symbols">Incluir símbolos</label>
+    </div>
+
+    <button id="generateBtn">Gerar Senha</button>
+
+    <div id="passwordDisplay" class="password"></div>
+  </div>
+
+  <script>
+    const generateBtn = document.getElementById('generateBtn');
+    const passwordDisplay = document.getElementById('passwordDisplay');
+
+    function generatePassword(options) {
+      let chars = 'abcdefghijklmnopqrstuvwxyz'; // sempre letras minúsculas
+
+      if (options.uppercase) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (options.numbers) chars += '0123456789';
+      if (options.symbols) chars += '!@#$%^&*()_+{}:"<>?|[];\',./`~';
+
+      if (chars.length === 0) return ''; // nenhuma opção selecionada
+
+      let password = '';
+      for (let i = 0; i < options.length; i++) {
+        const randomIndex = Math.floor(Math.random() * chars.length);
+        password += chars[randomIndex];
+      }
+      return password;
+    }
+
+    generateBtn.addEventListener('click', () => {
+      const length = parseInt(document.getElementById('length').value, 10);
+      const uppercase = document.getElementById('uppercase').checked;
+      const numbers = document.getElementById('numbers').checked;
+      const symbols = document.getElementById('symbols').checked;
+
+      if (isNaN(length) || length < 4 || length > 64) {
+        alert('Por favor, insira um tamanho válido entre 4 e 64.');
+        return;
+      }
+
+      if (!uppercase && !numbers && !symbols && length > 0) {
+        // Só letras minúsculas, está OK
+      }
+
+      const password = generatePassword({ length, uppercase, numbers, symbols });
+
+      if (password === '') {
+        alert('Selecione pelo menos uma categoria de caracteres para gerar a senha.');
+        passwordDisplay.textContent = '';
+        return;
+      }
+
+      passwordDisplay.textContent = password;
+    });
+  </script>
+</body>
+</html>

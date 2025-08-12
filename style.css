@@ -1,0 +1,83 @@
+/* Cor de fundo rosa bebê */
+body {
+  background-color: #f4c2c2;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.container {
+  background-color: white;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  color: #c94f70;
+}
+
+label {
+  display: block;
+  margin: 0.7rem 0 0.3rem;
+  font-weight: 600;
+  text-align: left;
+  color: #6a2c3b;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.checkbox-group {
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+.checkbox-group label {
+  font-weight: normal;
+  margin-left: 0.4rem;
+  color: #555;
+}
+
+button {
+  background-color: #c94f70;
+  border: none;
+  color: white;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #a03d57;
+}
+
+.password {
+  margin-top: 1.5rem;
+  font-family: monospace;
+  font-size: 1.3rem;
+  word-break: break-all;
+  background-color: #f9d5d5;
+  padding: 1rem;
+  border-radius: 8px;
+  user-select: all;
+  min-height: 2.5em;
+}
